@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>System of Linear Equations App</title>
+  <style>
+    
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f9;
+    }
+
+    header {
+      background: #2e3e4e;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: #34495e;
+      padding: 10px;
+    }
+
+    nav button {
+      background: #3498db;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      height: 50px;
+      width: 200px;
+    
+    }
+
+    nav button:hover {
+      background: #2980b9;
+      
+    }
+
+    section {
+      display: none;
+      padding: 20px;
+      margin: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+      margin-top: 10px;
+    }
+
+    .matrixtable {
+      text-align: center;
+      border-collapse: collapse;
+      border: none;
+    }
+
+    .matrixtable td {
+      padding: 5px 10px;
+      border: none;
+    }
+
+    .nav:hover {
+      transform: translateY (-5px);
+      box-shadow: 0 10px 20px rgba(red, green, blue, alpha);
+
+    }
+    .top{
+      margin-left: 40vw;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+  <div class="container header-container">
+            <div class="logo-section">
+                <!-- PCOE Logo -->
+                <div class="pcce-logo-container">
+                    <!-- Using GitHub raw URL with fallback -->
+                    <img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png"
+                        alt="PCOE Logo" class="pcce-logo-img" id="pcceLogo"
+                        onerror="this.onerror=null; this.src='https://via.placeholder.com/60x60/2c3e50/ffffff?text=PCOE';">
+                    <div class="pcce-logo-text">
+                        <div class="main">APPLIED SCIENCES & HUMANITIES</div>
+                        <div class="sub">Pimpri Chinchwad College of Engineering</div>
+                    </div>
+                </div>
+  
+    
+  <header>
+    <h1>System of Linear Equations Learning App</h1>
+    <p>Select a section to explore</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <button onclick="showSection('intro')">Theory</button>
+    <button onclick="showSection('example')">Try Some Example</button>
+    <button onclick="showSection('test')">Simulator</button>
+    <button onclick="showSection('Score')">Check Your Score</button>
+    <button onclick="showSection('feedback')">Feedback</button>
+    <button onclick="window.location.href='contributor.html'">Contributor</button>
+  </nav>
+
+  <!-- Sections -->
+  <section id="intro">
+    <h2>Introduction To  Linear System of Equations (Matrix Method) </h2>
+    
+      <p>
+        A linear system of equations is a set of two or more linear equations involving the same variables. Such systems
+        can be efficiently represented and solved using matrix methods, which provide a systematic and compact approach
+        to analyze large systems of equations.
+        In the matrix method, a system of linear equations is written in the form
+        <div class="top">
+        <h4>
+                AX=B      
+        </h4>
+        </div>
+
+      </p>
+      <p>
+        where A is the coefficient matrix, X is the column matrix of variables, and B is the constant matrix. The
+        solution of the system depends on the properties of the coefficient matrix and the augmented matrix. Matrix
+        methods such as inverse of a matrix, row-reduction, and rank method help in determining the existence and nature
+        of solutions.
+        This V-Lab experiment focuses on solving linear systems using matrix techniques and studying their different
+        types based on consistency and homogeneity.
+        Introduction: Linear System of Equations (Matrix Method)
+      </p>
+      <p>
+        A linear system of equations is a set of two or more linear equations involving the same variables. Such systems
+        can be efficiently represented and solved using matrix methods, which provide a systematic and compact approach
+        to analyze large systems of equations.
+        In the matrix method, a system of linear equations is written in the form
+        AX=B
+      </p>
+      <p>
+        where A is the coefficient matrix, X is the column matrix of variables, and B is the constant matrix. The
+        solution of the system depends on the properties of the coefficient matrix and the augmented matrix. Matrix
+        methods such as inverse of a matrix, row-reduction, and rank method help in determining the existence and nature
+        of solutions.
+        This V-Lab experiment focuses on solving linear systems using matrix techniques and studying their different
+        types based on consistency and homogeneity.
+      </p>
+
+    <p>A system of linear equations can have different types of solutions:</p>
+    <ul>
+      <li><b>Consistent:</b> At least one solution exists.</li>
+      <li><b>Inconsistent:</b> No solution exists.</li>
+      <li><b>Unique Solution:</b> Exactly one solution (when det(A) ≠ 0).</li>
+      <li><b>Infinite Solutions:</b> Many solutions (when rank(A) = rank([A|B]) &lt; number of variables).</li>
+    </ul>
+    <img width="500" height="700" src="Image OF Conditon .jpeg">
+  </section>
+
+  <section id="example">
+    <h2>Try Some Example</h2>
+    <p>Example: Solve system using rank of matrix.</p>
+    <h5>Infinite Solutions Example</h5>
+    <h2>
+      <pre>
+Equation 1: x + y = 2
+Equation 2: 2x + 2y = 4
+    </pre>
+ A= \[
+  \left[
+   \begin{array}{cc}
+   1 & 1   \\
+    2 & 2   \\ 
+   \end{array}
+   \right]
+   \]
+   B=
+   \[
+  \left[
+   \begin{array}{c}
+   2  \\
+    4  \\ 
+   \end{array}
+   \right]
+   \]
+    </h2>
+    Rank(A) = 1, Rank([A|B]) = 1, Variables = 2 → Infinite solutions
+
+    <h5>Unique Solution Example</h5>
+
+    <h2>
+      <pre>
+Equation 1: x+2y+z= -1
+Equation 2: 6x+y+z=-4
+Equation 3: 2x-3y-z=0
+<table class="matrixtable" border="1" cellpadding="10" cellspacing="0">
+ A= <tr>
+    <td>1</td>
+    <td>2</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>1</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>-3</td>
+    <td>-1</td>
+  </tr>
+</table>
+<table class="matrixtable" border="1" cellpadding="10" cellspacing="0">
+ B= <tr>
+  <td>-1</td>
+    </tr>
+    <tr>
+      <td>-4</td>
+    </tr>
+    <tr>
+      <td>0</td>
+    </tr>
+
+</table>
+Rank(A) = 3, Rank([A|B]) =3, Variable = 3 → Unique Solution
+    </pre>
+    </h2>
+    <button onclick="showAnotherExample()">Show Another Example</button>
+    <div id="exampleResult" class="result"></div>
+  </section>
+
+  <section id="test">
+    <h2>Test Your Knowledge</h2>
+    <p>Question: Solve the system</p>
+    
+    <pre>
+1)x+y+z=3
+  x+2y+3z=4
+  x+4y+9z=6
+
+    </pre>
+    <input type <input type="text" id="userAnswer" placeholder="Enter Rank Of A">
+    <button onclick="checkAnswer()">Submit Answer</button>
+    <div id="answerResult" class="result"></div>
+    <input type <input type="text" id="userAnswerA" placeholder="Enter Rank Of A|B">
+    <button onclick="checkAnswerA()">Submit Answer</button>
+    <div id="answerResultA" class="result"></div>
+    <input type <input type="text" id="FinalAnswer" placeholder="Enter Values Of X,Y,Z">
+    <button onclick="FinalAnswerA()">Submit Answer</button>
+    <div id="1" class="result"></div>
+
+
+  <pre>
+2)3x+y+z=2
+  x-3y+2z=1
+  7x-y+4z=5
+
+    </pre>
+    <input type <input type="text" id="userAnswerb" placeholder="Enter Rank Of A">
+    <button onclick="checkAnswerb()">Submit Answer</button>
+    <div id="answerResultb" class="result"></div>
+    <input type <input type="text" id="userAnswerB" placeholder="Enter Rank Of A|B">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResultB" class="result"></div>
+    <input type <input type="text" id="FinalAnswerB" placeholder="Enter Values Of X,Y,Z">
+    <button onclick="FinalAnswerB()">Submit Answer</button>
+    <div id="2" class="result"></div>
+
+     <pre>
+3)2x+2y+z=5
+  x-y+z=1
+  3x+y+2z=4
+
+    </pre>
+    <input type <input type="text" id="userAnswer" placeholder="Enter Rank Of A">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResult" class="result"></div>
+    <input type <input type="text" id="userAnswerB" placeholder="Enter Rank Of A|B">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResultB" class="result"></div>
+    <input type <input type="text" id="FinalAnswerB" placeholder="Enter Values Of X,Y,Z">
+    <button onclick="FinalAnswerB()">Submit Answer</button>
+    <div id="FinalAnswerB" class="result"></div>
+
+     <pre>
+4)3x+2y+7z=0
+  4x-3y-2z=0
+  5x+9y+23z=0
+
+    </pre>
+    <input type <input type="text" id="userAnswer" placeholder="Enter Rank Of A">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResult" class="result"></div>
+    <input type <input type="text" id="userAnswerB" placeholder="Enter Rank Of A|B">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResultB" class="result"></div>
+    <input type <input type="text" id="FinalAnswerB" placeholder="Enter Values Of X,Y,Z">
+    <button onclick="FinalAnswerB()">Submit Answer</button>
+    <div id="FinalAnswerB" class="result"></div>
+
+     <pre>
+5)x-y+2z=2
+  2x+y+4z=7
+  4x-y+z=4
+
+    </pre>
+    <input type <input type="text" id="userAnswer" placeholder="Enter Rank Of A">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResult" class="result"></div>
+    <input type <input type="text" id="userAnswerB" placeholder="Enter Rank Of A|B">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResultB" class="result"></div>
+    <input type <input type="text" id="FinalAnswerB" placeholder="Enter Values Of X,Y,Z">
+    <button onclick="FinalAnswerB()">Submit Answer</button>
+    <div id="FinalAnswerB" class="result"></div>
+
+     <pre>
+6)2x-y+z=2
+  6x-3y+3z=6
+  4x-2y+2z=4
+
+    </pre>
+    <input type <input type="text" id="userAnswer" placeholder="Enter Rank Of A">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResult" class="result"></div>
+    <input type <input type="text" id="userAnswerB" placeholder="Enter Rank Of A|B">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResultB" class="result"></div>
+    <input type <input type="text" id="FinalAnswerB" placeholder="Enter Values Of X,Y,Z">
+    <button onclick="FinalAnswerB()">Submit Answer</button>
+    <div id="FinalAnswerB" class="result"></div>
+
+     <pre>
+7)2x+3y-z=0
+  x-y-2z=0
+  3x+y+3z=0
+
+    </pre>
+    <input type <input type="text" id="userAnswer" placeholder="Enter Rank Of A">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResult" class="result"></div>
+    <input type <input type="text" id="userAnswerB" placeholder="Enter Rank Of A|B">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResultB" class="result"></div>
+    <input type <input type="text" id="FinalAnswerB" placeholder="Enter Values Of X,Y,Z">
+    <button onclick="FinalAnswerB()">Submit Answer</button>
+    <div id="FinalAnswerB" class="result"></div>
+
+     <pre>
+8)
+
+    </pre>
+    <input type <input type="text" id="userAnswer" placeholder="Enter Rank Of A">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResult" class="result"></div>
+    <input type <input type="text" id="userAnswerB" placeholder="Enter Rank Of A|B">
+    <button onclick="checkAnswerB()">Submit Answer</button>
+    <div id="answerResultB" class="result"></div>
+    <input type <input type="text" id="FinalAnswerB" placeholder="Enter Values Of X,Y,Z">
+    <button onclick="FinalAnswerB()">Submit Answer</button>
+    <div id="FinalAnswerB" class="result"></div>
+  </section>
+  
+
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <p>Tell us what you think about this MATLAB-inspired app:</p>
+    <textarea id="feedbackText"></textarea>
+    <button onclick="submitFeedback()">Submit Feedback</button>
+    <div id="feedbackResult" class="result"></div>
+  </section>
+
+  <section id="Contributor">
+    <a href="contributor.html">Contributors</a>
+  </section>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+
+    function showAnotherExample() {
+      document.getElementById("exampleResult").innerText =
+        "Example: x + y = 5, 2x + 3y = 10 → Unique solution (x=5, y=0)";
+    }
+101
+    function checkAnswer() {
+      let ans = document.getElementById("userAnswer").value.trim();
+      // Correct solution: rank of A = 3
+      if (ans === "3" || ans === "(3)") {
+        document.getElementById("answerResult").innerText = "✅ Correct! Rank Of A is 3";
+      } else {
+        document.getElementById("answerResult").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 3";
+      }
+    }
+
+    function checkAnswerA() {
+      let ans = document.getElementById("userAnswerA").value.trim();
+      // Correct solution: rank of A|B = 4
+      if (ans === "4" || ans === "(4)") {
+        document.getElementById("answerResultA").innerText = "✅ Correct! Rank Of A is 4";
+      } else {
+        document.getElementById("answerResultA").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A|B \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 4";
+      }
+    }
+
+     function FinalAnswerA() {
+      let ans = document.getElementById("FinalAnswer").value.trim();
+      // Correct solution:Values Of X, Y, Z = 2,1,0
+      if (ans === "2,1,0" || ans === "(2,1,0)") {
+        document.getElementById("1").innerText = "✅ Correct! Values Of X,,Z is 2,1,0";
+      } else {
+        document.getElementById("1").innerText =
+          "❌ Wrong Answer. Correct Answer Is: 2,1,0";
+      }
+    }
+102
+     function checkAnswerb() {
+      let ans = document.getElementById("userAnswerb").value.trim();
+      // Correct solution: rank of A = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultb").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultb").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+    function checkAnswerB() {
+      let ans = document.getElementById("userAnswerB").value.trim();
+      // Correct solution: rank of A|B = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultB").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultB").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A|B \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+     function FinalAnswerB() {
+      let ans = document.getElementById("FinalAnswerB").value.trim();
+      // Correct solution:Values Of X, Y, Z = 0.2,0.4,1
+      if (ans === "0.2,0.4,1" || ans === "(0.2,0.4,1)") {
+        document.getElementById("2").innerText = "✅ Correct! Values Of X,,Z is 0.2,0.4,1";
+      } else {
+        document.getElementById("2").innerText =
+          "❌ Wrong Answer. Correct Answer Is: 0.2,0.4,1";
+      }
+    }
+103
+         function checkAnswerc() {
+      let ans = document.getElementById("userAnswerc").value.trim();
+      // Correct solution: rank of A = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultc").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultc").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+    function checkAnswerC() {
+      let ans = document.getElementById("userAnswerC").value.trim();
+      // Correct solution: rank of A|B = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultC").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultC").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A|B \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+     function FinalAnswerC() {
+      let ans = document.getElementById("FinalAnswerC").value.trim();
+      // Correct solution:Values Of X, Y, Z = 0.2,0.4,1
+      if (ans === "0.2,0.4,1" || ans === "(0.2,0.4,1)") {
+        document.getElementById("3").innerText = "✅ Correct! Values Of X,,Z is 0.2,0.4,1";
+      } else {
+        document.getElementById("3").innerText =
+          "❌ Wrong Answer. Correct Answer Is: 0.2,0.4,1";
+      }
+    }
+
+         function checkAnswerb() {
+      let ans = document.getElementById("userAnswerb").value.trim();
+      // Correct solution: rank of A = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultb").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultb").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+    function checkAnswerB() {
+      let ans = document.getElementById("userAnswerB").value.trim();
+      // Correct solution: rank of A|B = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultB").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultB").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A|B \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+     function FinalAnswerB() {
+      let ans = document.getElementById("FinalAnswerB").value.trim();
+      // Correct solution:Values Of X, Y, Z = 0.2,0.4,1
+      if (ans === "0.2,0.4,1" || ans === "(0.2,0.4,1)") {
+        document.getElementById("2").innerText = "✅ Correct! Values Of X,,Z is 0.2,0.4,1";
+      } else {
+        document.getElementById("2").innerText =
+          "❌ Wrong Answer. Correct Answer Is: 0.2,0.4,1";
+      }
+    }
+
+         function checkAnswerb() {
+      let ans = document.getElementById("userAnswerb").value.trim();
+      // Correct solution: rank of A = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultb").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultb").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+    function checkAnswerB() {
+      let ans = document.getElementById("userAnswerB").value.trim();
+      // Correct solution: rank of A|B = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultB").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultB").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A|B \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+     function FinalAnswerB() {
+      let ans = document.getElementById("FinalAnswerB").value.trim();
+      // Correct solution:Values Of X, Y, Z = 0.2,0.4,1
+      if (ans === "0.2,0.4,1" || ans === "(0.2,0.4,1)") {
+        document.getElementById("2").innerText = "✅ Correct! Values Of X,,Z is 0.2,0.4,1";
+      } else {
+        document.getElementById("2").innerText =
+          "❌ Wrong Answer. Correct Answer Is: 0.2,0.4,1";
+      }
+    }
+
+         function checkAnswerb() {
+      let ans = document.getElementById("userAnswerb").value.trim();
+      // Correct solution: rank of A = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultb").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultb").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+    function checkAnswerB() {
+      let ans = document.getElementById("userAnswerB").value.trim();
+      // Correct solution: rank of A|B = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultB").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultB").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A|B \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+     function FinalAnswerB() {
+      let ans = document.getElementById("FinalAnswerB").value.trim();
+      // Correct solution:Values Of X, Y, Z = 0.2,0.4,1
+      if (ans === "0.2,0.4,1" || ans === "(0.2,0.4,1)") {
+        document.getElementById("2").innerText = "✅ Correct! Values Of X,,Z is 0.2,0.4,1";
+      } else {
+        document.getElementById("2").innerText =
+          "❌ Wrong Answer. Correct Answer Is: 0.2,0.4,1";
+      }
+    }
+
+         function checkAnswerb() {
+      let ans = document.getElementById("userAnswerb").value.trim();
+      // Correct solution: rank of A = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultb").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultb").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+    function checkAnswerB() {
+      let ans = document.getElementById("userAnswerB").value.trim();
+      // Correct solution: rank of A|B = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultB").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultB").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A|B \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+     function FinalAnswerB() {
+      let ans = document.getElementById("FinalAnswerB").value.trim();
+      // Correct solution:Values Of X, Y, Z = 0.2,0.4,1
+      if (ans === "0.2,0.4,1" || ans === "(0.2,0.4,1)") {
+        document.getElementById("2").innerText = "✅ Correct! Values Of X,,Z is 0.2,0.4,1";
+      } else {
+        document.getElementById("2").innerText =
+          "❌ Wrong Answer. Correct Answer Is: 0.2,0.4,1";
+      }
+    }
+
+         function checkAnswerb() {
+      let ans = document.getElementById("userAnswerb").value.trim();
+      // Correct solution: rank of A = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultb").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultb").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+    function checkAnswerB() {
+      let ans = document.getElementById("userAnswerB").value.trim();
+      // Correct solution: rank of A|B = 2
+      if (ans === "2" || ans === "(2)") {
+        document.getElementById("answerResultB").innerText = "✅ Correct! Rank Of A is 2";
+      } else {
+        document.getElementById("answerResultB").innerText =
+          "❌ Wrong Answer. Correct steps:\n1) Solve Matrix A|B \n2)  Apply Row , Colum Transformation To Find Rank Of Matrix \n Correct Answer Is: 2";
+      }
+    }
+
+     function FinalAnswerB() {
+      let ans = document.getElementById("FinalAnswerB").value.trim();
+      // Correct solution:Values Of X, Y, Z = 0.2,0.4,1
+      if (ans === "0.2,0.4,1" || ans === "(0.2,0.4,1)") {
+        document.getElementById("2").innerText = "✅ Correct! Values Of X,,Z is 0.2,0.4,1";
+      } else {
+        document.getElementById("2").innerText =
+          "❌ Wrong Answer. Correct Answer Is: 0.2,0.4,1";
+      }
+    }
+
+
+    function submitFeedback() {
+      let fb = document.getElementById("feedbackText").value.trim();
+      if (fb) {
+        document.getElementById("feedbackResult").innerText = "Thanks for your feedback: " + fb;
+      } else {
+        document.getElementById("feedbackResult").innerText = "Please enter feedback before submitting.";
+      }
+    }
+
+    // Show intro by default
+    showSection('intro');
+  </script>
+</body>
+
+</html>

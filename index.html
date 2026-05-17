@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System of Linear Equations V-Lab</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f4f9;
+}
+
+header {
+  background: #2e3e4e;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  background: #34495e;
+  padding: 10px;
+}
+
+nav button {
+  background: #3498db;
+  border: none;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 240px;
+}
+
+nav button:hover {
+  background: #2980b9;
+}
+
+section {
+  display: none;
+  padding: 20px;
+  margin: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.result {
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+.question {
+  margin-bottom: 30px;
+}
+
+input {
+  margin: 5px 0;
+  padding: 6px;
+  width: 250px;
+}
+#simulator {
+  background: #3498db;           /* light blue background */
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 700px;             /* increase overall box size */
+  margin: 20px auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#simulator h2{
+    color: white;
+}
+
+#systemContainer {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid #4a90e2;    /* blue border */
+  margin-top: 15px;
+  min-height: 110px;            /* makes box bigger */
+}
+
+#extraQuestions {
+  background: #f0f6ff;
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px dashed #4a90e2;
+  margin-top: 20px;
+}
+
+input {
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 80px;
+}
+
+button {
+  background-color: #0d73e8;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  margin: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #bd3545;
+}
+</style>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    padding: 20px;
+  }
+  .container {
+    max-width: 800px;
+    margin: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+  }
+  h2 { text-align: left; }
+  .question {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+  button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    font-size: 16px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover { background: #218838; }
+  #result {
+    text-align: left;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+  .correct { color: green; }
+  .wrong { color: red; }
+</style>
+
+<style>
+        .LogoConta {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ebecec;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #1a2530);
+            color: rgb(255, 255, 255);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .pcce-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-right: 25px;
+            border-right: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .pcce-logo-img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: white;
+            padding: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .pcce-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pcce-logo-text .main {
+            font-size: 20px;
+            font-weight: 700;
+            color: #5a1c1c;
+            line-height: 1.2;
+        }
+
+        .pcce-logo-text .sub {
+            font-size: 12px;
+            color: #2f6876;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+        .top{
+      margin-left: 40vw;
+        }
+</style>
+ <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+
+    <div class="LogoConta">
+        <div class="container header-container">
+            <div class="logo-section">
+                <!-- PCOE Logo -->
+                <div class="pcce-logo-container">
+                    <!-- Using GitHub raw URL with fallback -->
+                    <img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png"
+                        alt="PCOE Logo" class="pcce-logo-img" id="pcceLogo"
+                        onerror="this.onerror=null; this.src='https://via.placeholder.com/60x60/2c3e50/ffffff?text=PCOE';">
+                    <div class="pcce-logo-text">
+                        <div class="main">APPLIED SCIENCES & HUMANITIES</div>
+                        <div class="sub">Pimpri Chinchwad College of Engineering</div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+
+    </div>
+  <h1>System of Linear Equations V-Lab</h1>
+  <p>Select a section to explore</p>
+</header>
+
+<nav>
+  <button onclick="showSection('intro')">Introduction</button>
+  <button onclick="showSection('Prior')">Prior Knowledge</button>
+  <button onclick="showSection('simulator')">Simulator</button>
+  <button onclick="showSection('test')">Post-test</button>
+  <button onclick="showSection('score')">Check Your Score</button>
+  <button onclick="showSection('feedback')">Feedback</button>
+  <button onclick="window.location.href='contributor.html'">Contributor</button>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h1>Aim:</h1>
+  <h2>Introduction To  Linear System of Equations (Matrix Method) </h2>
+  
+
+<div class="section">
+  <h2>
+    <ul>
+    <li>What is a linear system of equations?</li>
+  </ul>
+  </h2>
+    
+    <p>
+        A system of linear equations is essentially a collection of two or more 
+        linear equations involving some set of variables.
+    </p>
+</div>
+
+<div class="section">
+    <h2 class="underlined">
+      <ul>
+        <li>Solution of simultaneous equations by matrices</li>
+        
+      </ul>
+      </h2>
+</div>
+
+<div class="section">
+    <p>
+        Consider a system of <b>m</b> linear equations in <b>n</b> unknowns 
+        x₁, x₂, x₃, ..., xₙ:
+    </p>
+
+    <div class="equation">
+        a₁₁x₁ + a₁₂x₂ + ... + a₁ₙxₙ = b₁ <br>
+        a₂₁x₁ + a₂₂x₂ + ... + a₂ₙxₙ = b₂ <br>
+        ⋮ <br>
+        aₘ₁x₁ + aₘ₂x₂ + ... + aₘₙxₙ = bₘ
+    </div>
+
+    <p>
+        The above system can be written in compact form using matrix notation:
+    </p>
+
+    <div class="equation">
+        [A][X] = [B] <br>
+        i.e., AX = B
+    </div>
+
+    <div class="definition">
+        <p><b>Where:</b></p>
+        <p>
+            <b>A</b> = Coefficient matrix (contains coefficients a<sub>ij</sub>)<br>
+            <b>X</b> = Column matrix of variables (x₁, x₂, ..., xₙ)<br>
+            <b>B</b> = Column matrix of constants (b₁, b₂, ..., bₘ)
+        </p>
+    </div>
+</div>
+
+<div class="section">
+    <h2 class="underlined">
+      <ul>
+        <li>Types of Solutions</li>
+        </ul>
+        </h2>
+    <p>A system of linear equations can have different types of solutions:</p>
+
+    <ul>
+        <li><b>Consistent:</b> At least one solution exists</li>
+        <li><b>Inconsistent:</b> No solution exists</li>
+        <li><b>Unique Solution:</b> Exactly one solution exists (when det(A) ≠ 0)</li>
+        <li>
+            <b>Infinite Solutions:</b> Many solutions 
+            (when rank(A) = rank([A|B]) &lt; number of variables)
+        </li>
+    </ul>
+</div>
+    
+      <p>A system of linear equations arises in many areas of science, engineering, economics, and mathematics. Solving such systems efficiently is essential for understanding and modeling real-world problems. One powerful and systematic approach to solving linear systems is the matrix method, particularly the rank method, which provides clear criteria for the existence and uniqueness of solutions.
+In the matrix method, a system of linear equations is written in the form
+
+       
+        <div class="top">
+        <h4>
+                AX=B      
+        </h4>
+        </div>
+
+
+      </p>
+      <p>
+        where A is the coefficient matrix, X is the column matrix of variables, and B is the constant matrix. The solution of the system depends on the properties of the coefficient matrix and the augmented matrix. 
+This virtual laboratory is designed to help students understand and apply the rank of matrices to analyze and solve systems of linear equations. Using the concept of augmented matrices, students can determine whether a given system is consistent or inconsistent, and whether it has a unique solution or infinitely many solutions, by comparing the ranks of the coefficient matrix and the augmented matrix.
+
+       
+      
+
+    <img width="500" height="700" src="Image OF Condition.jpeg">
+
+    <h3>Note: s = rank of Matrix</h3>
+</section>
+
+<!--Prior Knowledge-->
+<section id="Prior">
+
+
+    <h2>1. Rank of a Matrix</h2>
+    <p>
+        The rank of a matrix is the maximum number of linearly independent rows or columns.
+        It helps to determine the solution of a system of equations.
+    </p>
+    <div class="box">
+        Example: If rows are multiples of each other, rank is less.
+    </div>
+
+    <h2>2. Augmented Matrix</h2>
+    <p>
+        An augmented matrix is formed by adding the constant terms column to the coefficient matrix.
+        It is written as [A | B].
+    </p>
+    <div class="box">
+        Example:
+        <br>
+        x + y = 2 <br>
+        x - y = 0 <br><br>
+        Augmented Matrix:
+        [1  1 | 2] <br>
+        [1 -1 | 0]
+    </div>
+
+    <h2>3. Rank of Augmented Matrix</h2>
+    <p>
+        The rank of the augmented matrix is calculated after including the constant column.
+        It is used to compare with the rank of the coefficient matrix.
+    </p>
+
+    <h2>4. Consistency Condition</h2>
+    <p>
+        The consistency of a system depends on the ranks:
+    </p>
+
+    <div class="box">
+        If rank(A) = rank([A|B]) = n → Unique Solution <br><br>
+        If rank(A) = rank([A|B]) &lt; n → Infinite Solutions <br><br>
+        If rank(A) ≠ rank([A|B]) → No Solution (Inconsistent)
+    </div>
+
+    <h1>Check Out  Some Examples</h1>
+    <p>Example: Solve system using rank of matrix.</p>
+    <h3>Infinite Solutions Example</h3>
+    <h2>
+      <pre>
+Equation 1: x + y = 2
+Equation 2: 2x + 2y = 4
+    </pre>
+ A= \[
+  \left[
+   \begin{array}{cc}
+   1 & 1   \\
+    2 & 2   \\ 
+   \end{array}
+   \right]
+   \]
+   B=
+   \[
+  \left[
+   \begin{array}{c}
+   2  \\
+    4  \\ 
+   \end{array}
+   \right]
+   \]
+    </h2>
+    Rank(A) = 1, Rank([A|B]) = 1, Variables = 2 → Infinite solutions
+        
+
+    <h3>Unique Solution Example</h3>
+    <h2>
+      <pre>
+Equation 1: x + 2y +z = -1
+Equation 2: 6x + y + z = -4
+Equation 3: 2x - 3y - z = 0
+    </pre>
+ A= \[
+  \left[
+   \begin{array}{ccc}
+   1 & 2 & 1   \\
+    6 & 1 & 1  \\ 
+    2 & -3 & -1   \\
+   \end{array}
+   \right]
+   \]
+   B=
+   \[
+  \left[
+   \begin{array}{c}
+   -1 \\
+    -4  \\
+    0 \\ 
+   \end{array}
+   \right]
+   \]
+    </h2>
+    Rank(A) = 3, Rank([A|B]) = 3, Variables = 3 → Unique solutions
+
+    <h3>No Solution Example</h3>
+    <h2>
+      <pre>
+Equation 1: 2x - y + 3z = 2
+Equation 2: x + y + 2z = 2
+Equation 3: 5x - y - 8z = 8
+    </pre>
+ A= \[
+  \left[
+   \begin{array}{ccc}
+   2 & -1 & 3   \\
+    1 & 1 & 2  \\ 
+    5 & -1 & -8   \\
+   \end{array}
+   \right]
+   \]
+   B=
+   \[
+  \left[
+   \begin{array}{c}
+   2 \\
+    2  \\
+    8 \\ 
+   \end{array}
+   \right]
+   \]
+    </h2>
+    Rank(A) = 2, Rank([A|B]) = 3, Variables = 3 → No solutions
+
+  
+<div class="container">
+  <h2>📘 MCQ Pretest: Linear Systems (Matrix Method)</h2>
+
+  <form id="quizForm">
+
+    <div class="question">
+      <p>Q1. A system is consistent if:</p>
+      <input type="radio" name="q1" value="A"> A. No solution exists<br>
+      <input type="radio" name="q1" value="B"> B. At least one solution exists<br>
+      <input type="radio" name="q1" value="C"> C. Exactly one solution exists<br>
+      <input type="radio" name="q1" value="D"> D. Infinite solutions only<br>
+    </div>
+
+    <div class="question">
+      <p>Q2. Unique solution exists if:</p>
+      <input type="radio" name="q2" value="A"> A. det(A)=0<br>
+      <input type="radio" name="q2" value="B"> B. det(A)≠0<br>
+      <input type="radio" name="q2" value="C"> C. Dependent<br>
+      <input type="radio" name="q2" value="D"> D. Inconsistent<br>
+    </div>
+
+    <div class="question">
+      <p>Q3. Dependent system means:</p>
+      <input type="radio" name="q3" value="A"> A. No solution<br>
+      <input type="radio" name="q3" value="B"> B. Infinite solutions<br>
+      <input type="radio" name="q3" value="C"> C. Unique solution<br>
+      <input type="radio" name="q3" value="D"> D. det ≠ 0<br>
+    </div>
+
+    <div class="question">
+  <p>Q4. Which of the following is the correct formula?</p>
+  <input type="radio" name="q4" value="A"> A. A = X + B<br>
+  <input type="radio" name="q4" value="B"> B. A = XB<br>
+  <input type="radio" name="q4" value="C"> C. A = XB⁻¹<br>
+  <input type="radio" name="q4" value="D"> D. A = B⁻¹X<br>
+</div>
+
+    <div class="question">
+  <p>Q5. A system of 3 equations in 3 unknowns can be solved by matrix method if:</p>
+  <input type="radio" name="q5" value="A"> A. Coefficient matrix is square and determinant ≠ 0<br>
+  <input type="radio" name="q5" value="B"> B. Coefficient matrix is rectangular<br>
+  <input type="radio" name="q5" value="C"> C. Determinant = 0<br>
+  <input type="radio" name="q5" value="D"> D. Equations are inconsistent<br>
+</div>
+
+   <div class="question">
+  <p>Q6. The augmented matrix of a system of equations represents:</p>
+  <input type="radio" name="q6" value="A"> A. Only the coefficient matrix<br>
+  <input type="radio" name="q6" value="B"> B. Coefficient matrix with the constants column added<br>
+  <input type="radio" name="q6" value="C"> C. The inverse of the coefficient matrix<br>
+  <input type="radio" name="q6" value="D"> D. The determinant of the system<br>
+</div>
+
+   <div class="question">
+  <p>Q7. If rank of coefficient matrix = rank of augmented matrix = number of unknowns, the system has:</p>
+  <input type="radio" name="q7" value="A"> A. No solution<br>
+  <input type="radio" name="q7" value="B"> B. Infinite solutions<br>
+  <input type="radio" name="q7" value="C"> C. Unique solution<br>
+  <input type="radio" name="q7" value="D"> D. Cannot be determined<br>
+</div>
+
+   <div class="question">
+  <p>Q8. The rank of a matrix is defined as:</p>
+  <input type="radio" name="q8" value="A"> A. The number of rows<br>
+  <input type="radio" name="q8" value="B"> B. The number of columns<br>
+  <input type="radio" name="q8" value="C"> C. The order of the largest non-zero minor<br>
+  <input type="radio" name="q8" value="D"> D. The determinant of the matrix<br>
+</div>
+
+    <div class="question">
+  <p>Q9. Consider the system:<br>
+     x + y = 2,<br>
+     2x + 2y = 4<br>
+     Coefficient matrix rank = 1, augmented matrix rank = 1, number of unknowns = 2.<br>
+     The system has:
+  </p>
+  <input type="radio" name="q9" value="A"> A. Unique solution<br>
+  <input type="radio" name="q9" value="B"> B. Infinite solutions<br>
+  <input type="radio" name="q9" value="C"> C. No solution<br>
+  <input type="radio" name="q9" value="D"> D. Cannot be determined<br>
+</div>
+
+      <div class="question">
+  <p>Q10. If a 3×3 system has coefficient matrix rank = 2 and augmented matrix rank = 2, then:</p>
+  <input type="radio" name="q10" value="A"> A. Unique solution exists<br>
+  <input type="radio" name="q10" value="B"> B. Infinite solutions exist<br>
+  <input type="radio" name="q10" value="C"> C. No solution exists<br>
+  <input type="radio" name="q10" value="D"> D. Determinant ≠ 0<br>
+</div>
+
+  </form>
+
+  <button onclick="submitQuiz()">Submit</button>
+  <div id="result"></div>
+</div>
+
+<script>
+function submitQuiz() {
+  const answers = {
+    q1:"B", q2:"B", q3:"B", q4:"B", q5:"A",
+    q6:"B", q7:"C", q8:"C", q9:"B", q10:"B"
+  };
+
+  let score = 0;
+
+  for (let q in answers) {
+    let selected = document.querySelector(`input[name=${q}]:checked`);
+    if (selected && selected.value === answers[q]) {
+      score++;
+    }
+  }
+
+  let resultText = `Your Score: ${score}/10<br>`;
+
+  if (score === 10) {
+    resultText += "<span class='correct'>Excellent! Ready for the lab.</span>";
+  } else if (score >= 5) {
+    resultText += "<span class='correct'>Good job! Revise a bit more.</span>";
+  } else {
+    resultText += "<span class='wrong'>Need improvement. Please refer the theory section.</span>";
+  }
+
+  document.getElementById("result").innerHTML = resultText;
+}
+</script>
+
+</body>
+
+
+  </section>
+
+   
+   
+
+    
+</section>
+
+<!-- SIMU -->
+ <section id="simulator">
+<h2>Linear Equation Simulator</h2>
+
+  <label>No. of Variables:</label>
+  <input type="number" id="varCount" min="1" max="5">
+  <button onclick="generateSystem()">Create</button>
+
+  <div id="systemContainer"></div>
+
+  <div id="extraQuestions" style="display:none;">
+    
+    <p>Rank(A):</p>
+    <input id="rankA">
+    <button onclick="checkRankA()">Check</button>
+    <span id="rankA_hint_area"></span>
+    <p id="rankA_result"></p>
+
+    <p>Rank(A|B):</p>
+    <input id="rankAB">
+    <button onclick="checkRankAB()">Check</button>
+    <span id="rankAB_hint_area"></span>
+    <p id="rankAB_result"></p>
+
+    <div id="valueInputs"></div>
+    <button onclick="checkValues()">Check Values</button>
+    <span id="values_hint_area"></span>
+    <p id="values_result"></p>
+
+    <button onclick="showHint()">Hint</button>
+    <p id="hintBox"></p>
+  </div>
+</section>
+
+<script>
+
+// ===== GENERATE SYSTEM =====
+function generateSystem() {
+  const n = parseInt(varCount.value);
+  if(!n) return;
+  const container = document.getElementById("systemContainer");
+  const values = document.getElementById("valueInputs");
+
+  container.innerHTML = "";
+  values.innerHTML = "";
+  
+  // Reset result areas
+  document.getElementById("rankA_result").innerText = "";
+  document.getElementById("rankAB_result").innerText = "";
+  document.getElementById("values_result").innerText = "";
+  document.getElementById("rankA_hint_area").innerHTML = "";
+  document.getElementById("rankAB_hint_area").innerHTML = "";
+  document.getElementById("values_hint_area").innerHTML = "";
+
+  const vars = ["x","y","z","w","v"];
+
+  for (let i=0;i<n;i++){
+    let row = "<p>Eq "+(i+1)+": ";
+    for (let j=0;j<n;j++){
+      row += `<input id="a_${i}_${j}" type="number" style="width:60px"> ${vars[j]} `;
+      if(j<n-1) row += "+ ";
+    }
+    row += `= <input id="b_${i}" type="number" style="width:60px"></p>`;
+    container.innerHTML += row;
+  }
+
+  values.innerHTML = "<p>Enter values:</p>";
+  for(let i=0;i<n;i++){
+    values.innerHTML += `<input id="val_${i}" placeholder="${vars[i]}" style="width:60px"> `;
+  }
+
+  document.getElementById("extraQuestions").style.display="block";
+}
+
+// ===== MATRIX GET =====
+function getA(){
+  const n = parseInt(varCount.value);
+  let m=[];
+  for(let i=0;i<n;i++){
+    let r=[];
+    for(let j=0;j<n;j++){
+      r.push(parseFloat(document.getElementById(`a_${i}_${j}`).value)||0);
+    }
+    m.push(r);
+  }
+  return m;
+}
+
+function getAug(){
+  const n = parseInt(varCount.value);
+  let m=[];
+  for(let i=0;i<n;i++){
+    let r=[];
+    for(let j=0;j<n;j++){
+      r.push(parseFloat(document.getElementById(`a_${i}_${j}`).value)||0);
+    }
+    r.push(parseFloat(document.getElementById(`b_${i}`).value)||0);
+    m.push(r);
+  }
+  return m;
+}
+
+// ===== RANK FUNCTION =====
+function findRank(matrix) {
+  let mat = JSON.parse(JSON.stringify(matrix));
+  let rows = mat.length;
+  let cols = mat[0].length;
+  let rank = 0;
+  let row = 0, col = 0;
+
+  while (row < rows && col < cols) {
+    let pivot = row;
+    while (pivot < rows && Math.abs(mat[pivot][col]) < 1e-8) {
+      pivot++;
+    }
+    if (pivot === rows) {
+      col++;
+      continue;
+    }
+    [mat[row], mat[pivot]] = [mat[pivot], mat[row]];
+    let pivotVal = mat[row][col];
+    for (let j = col; j < cols; j++) {
+      mat[row][j] /= pivotVal;
+    }
+    for (let i = 0; i < rows; i++) {
+      if (i !== row) {
+        let factor = mat[i][col];
+        for (let j = col; j < cols; j++) {
+          mat[i][j] -= factor * mat[row][j];
+        }
+      }
+    }
+    row++;
+    col++;
+    rank++;
+  }
+  return rank;
+}
+
+// ===== SIMULATOR CHECKERS WITH HINT LOGIC =====
+
+function checkRankA(){
+  let user = parseInt(document.getElementById("rankA").value);
+  let actual = findRank(getA());
+  let resultArea = document.getElementById("rankA_result");
+  let hintArea = document.getElementById("rankA_hint_area");
+
+  if(user === actual){
+      resultArea.innerText = "✅ Correct";
+      resultArea.style.color = "white";
+      hintArea.innerHTML = "";
+  } else {
+      resultArea.innerText = "❌ Your answer is wrong";
+      resultArea.style.color = "red";
+      hintArea.innerHTML = `<button class="hint-btn" onclick="this.parentElement.nextElementSibling.innerText='Correct Answer: ${actual}'; this.remove();">Show Answer</button>`;
+  }
+}
+
+function checkRankAB(){
+  let user = parseInt(document.getElementById("rankAB").value);
+  let actual = findRank(getAug());
+  let resultArea = document.getElementById("rankAB_result");
+  let hintArea = document.getElementById("rankAB_hint_area");
+
+  if(user === actual){
+      resultArea.innerText = "✅ Correct";
+      resultArea.style.color = "white";
+      hintArea.innerHTML = "";
+  } else {
+      resultArea.innerText = "❌ Your answer is wrong";
+      resultArea.style.color = "red";
+      hintArea.innerHTML = `<button class="hint-btn" onclick="this.parentElement.nextElementSibling.innerText='Correct Answer: ${actual}'; this.remove();">Show Answer</button>`;
+  }
+}
+
+// Simple Solver for Simulator
+function solve(){
+  let m = getAug();
+  let n = m.length;
+  try {
+    for(let i=0;i<n;i++){
+        if(m[i][i] === 0) { // Basic swap
+            for(let k=i+1; k<n; k++) {
+                if(m[k][i] !== 0) { [m[i], m[k]] = [m[k], m[i]]; break; }
+            }
+        }
+        for(let j=i+1;j<n;j++){
+            let r = m[j][i]/m[i][i];
+            for(let k=0;k<=n;k++) m[j][k]-=r*m[i][k];
+        }
+    }
+    let x = Array(n).fill(0);
+    for(let i=n-1;i>=0;i--){
+        x[i]=m[i][n];
+        for(let j=i+1;j<n;j++) x[i]-=m[i][j]*x[j];
+        x[i]/=m[i][i];
+    }
+    return x;
+  } catch(e) { return null; }
+}
+
+function checkValues(){
+  let sol = solve();
+  let n = parseInt(document.getElementById("varCount").value);
+  let resultArea = document.getElementById("values_result");
+  let hintArea = document.getElementById("values_hint_area");
+  
+  if(!sol || sol.some(isNaN) || !isFinite(sol[0])) {
+      resultArea.innerText = "Complex/No Unique System";
+      return;
+  }
+
+  let correct = true;
+  for(let i=0;i<n;i++){
+    let user = parseFloat(document.getElementById(`val_${i}`).value);
+    if(Math.abs(user - sol[i]) > 0.1){
+      correct = false;
+    }
+  }
+
+  if(correct){
+      resultArea.innerText = "✅ Correct Values";
+      resultArea.style.color = "white";
+      hintArea.innerHTML = "";
+  } else {
+      resultArea.innerText = "❌ Your answer is wrong";
+      resultArea.style.color = "red";
+      let solStr = sol.map(v=>v.toFixed(2)).join(", ");
+      hintArea.innerHTML = `<button class="hint-btn" onclick="this.parentElement.nextElementSibling.innerText='Correct Values: ${solStr}'; this.remove();">Show Answer</button>`;
+  }
+}
+
+function showHint(){
+  document.getElementById("hintBox").innerText = `
+Rank(A)=independent rows
+Rank(A)=Rank(A|B) → consistent
+Rank=n → unique solution
+`;
+}
+
+// ===== NAV =====
+function showSection(id){
+  document.querySelectorAll("section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+  if (id === "score") { setTimeout(updateChart, 50); }
+}
+showSection("intro");
+
+</script>
+
+<section id="test">
+  <h2>Test Your Knowledge</h2>
+
+  <div class="question">
+    <h3>Question 1</h3>
+<pre>
+3x + y + z= 2
+x- 3y + 2z= 1
+7x- y + 4z= 5
+</pre>
+<input id="q1_rankA" placeholder="Rank of A">
+<button onclick="checkAnswer(1,'rankA')">Submit</button>
+<div id="q1_rankA_result" class="result"></div>
+<input id="q1_rankAB" placeholder="Rank of A|B">
+<button onclick="checkAnswer(1,'rankAB')">Submit</button>
+<div id="q1_rankAB_result" class="result"></div>
+<input id="q1_values" placeholder="X,Y,Z">
+<button onclick="checkAnswer(1,'values')">Submit</button>
+<div id="q1_values_result" class="result"></div>
+  </div>
+
+  <div class="question">
+    <h3>Question 2</h3>
+<pre>
+    2x + +2y + z = 5
+    x - y + z = 1 
+    3x + y + 2z = 4
+</pre>
+<input id="q2_rankA" placeholder="Rank of A">
+<button onclick="checkAnswer(2,'rankA')">Submit</button>
+<div id="q2_rankA_result" class="result"></div>
+<input id="q2_rankAB" placeholder="Rank of A|B">
+<button onclick="checkAnswer(2,'rankAB')">Submit</button>
+<div id="q2_rankAB_result" class="result"></div>
+<input id="q2_values" placeholder="X,Y,Z">
+<button onclick="checkAnswer(2,'values')">Submit</button>
+<div id="q2_values_result" class="result"></div>
+  </div>
+
+   <div class="question">
+    <h3>Question 3</h3>
+<pre>
+    3x + 2y + 7z = 0
+    4x - 3y - 2z = 0
+    5x + 9y + 23z = 0
+</pre>
+<input id="q3_rankA" placeholder="Rank of A">
+<button onclick="checkAnswer(3,'rankA')">Submit</button>
+<div id="q3_rankA_result" class="result"></div>
+<input id="q3_rankAB" placeholder="Rank of A|B">
+<button onclick="checkAnswer(3,'rankAB')">Submit</button>
+<div id="q3_rankAB_result" class="result"></div>
+<input id="q3_values" placeholder="X,Y,Z">
+<button onclick="checkAnswer(3,'values')">Submit</button>
+<div id="q3_values_result" class="result"></div>
+  </div>
+</section>
+
+<section id="score">
+  <h2>Check Your Score</h2>
+  <p id="scoreDisplay"><b>Score: 0</b></p>
+  <p><i>Only the first correct submission is counted.</i></p>
+  <canvas id="scoreChart" width="300" height="300"></canvas>
+</section>
+
+<section id="feedback">
+  <h2>Feedback</h2>
+  <textarea id="feedbackText" rows="4" cols="50"></textarea><br><br>
+  <button onclick="submitFeedback()">Submit</button>
+  <div id="feedbackResult" class="result"></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    let totalAttempts = 0;
+    let correctAttempts = 0;
+    let scoreChart;
+    let score = 0;
+    let attempted = new Set();
+
+const answers = {
+  1: { rankA: "2", rankAB: "2", values: "0.5,0.4,1" },
+  2: { rankA: "2", rankAB: "3", values: "No Solution" },
+  3: { rankA: "2", rankAB: "2", values: "-1,-2,1" }
+};
+
+function checkAnswer(qNo, type) {
+  const input = document.getElementById(`q${qNo}_${type}`);
+  const result = document.getElementById(`q${qNo}_${type}_result`);
+  if(!input) return;
+  const userAns = input.value.trim();
+  const correctAns = answers[qNo][type];
+
+  if (!userAns) {
+    result.innerText = "⚠ Enter an answer";
+    return;
+  }
+  const key = qNo + "_" + type;
+  if (!attempted.has(key)) { totalAttempts++; }
+
+  if (userAns === correctAns) {
+    result.innerText = "✅ Correct";
+    if (!attempted.has(key)) {
+      attempted.add(key);
+      score++;
+      correctAttempts++;
+      updateScore();
+      updateChart();
+    }
+  } else {
+    result.innerText = "❌ Correct answer: " + correctAns;
+    if (!attempted.has(key)) {
+      attempted.add(key);
+      updateChart();
+    }
+  }
+}
+
+function updateChart() {
+  const wrongAttempts = totalAttempts - correctAttempts;
+  if (!scoreChart) {
+    const ctx = document.getElementById("scoreChart").getContext("2d");
+    scoreChart = new Chart(ctx, {
+      type: "pie",
+      data: {
+        labels: ["Correct", "Wrong"],
+        datasets: [{
+          data: [correctAttempts, wrongAttempts],
+          backgroundColor: ["#2ecc71", "#e74c3c"]
+        }]
+      },
+      options: { responsive: false }
+    });
+  } else {
+    scoreChart.data.datasets[0].data = [correctAttempts, wrongAttempts];
+    scoreChart.update();
+  }
+}
+
+function updateScore() {
+  document.getElementById("scoreDisplay").innerText = "Score: " + score;
+}
+
+function submitFeedback() {
+  const fb = document.getElementById("feedbackText").value.trim();
+  document.getElementById("feedbackResult").innerText = fb ? "Thanks for your feedback!" : "Please write feedback.";
+}
+</script>
+
+</body>
+</html>

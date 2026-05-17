@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Math Quiz + Simulator</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    section { display:none; padding:20px; }
+    input { margin:5px; }
+  </style>
+</head>
+
+<body>
+
+<h1>Math Practice App</h1>
+
+<button onclick="showSection('intro')">Intro</button>
+<button onclick="showSection('simulator')">Simulator</button>
+
+<section id="intro">
+  <h2>Welcome</h2>
+</section>
+
+<section id="simulator">
+  <h2>Linear Equation Simulator</h2>
+
+  <label>No. of Variables:</label>
+  <input type="number" id="varCount" min="1" max="5">
+  <button onclick="generateSystem()">Create</button>
+
+  <div id="systemContainer"></div>
+
+  <div id="extraQuestions" style="display:none;">
+    
+    <p>Rank(A):</p>
+    <input id="rankA">
+    <button onclick="checkRankA()">Check</button>
+    <p id="rankA_result"></p>
+
+    <p>Rank(A|B):</p>
+    <input id="rankAB">
+    <button onclick="checkRankAB()">Check</button>
+    <p id="rankAB_result"></p>
+
+    <div id="valueInputs"></div>
+    <button onclick="checkValues()">Check Values</button>
+    <p id="values_result"></p>
+
+    <button onclick="showHint()">Hint</button>
+    <p id="hintBox"></p>
+  </div>
+</section>
+
+<script>
+
+// ===== GENERATE SYSTEM =====
+function generateSystem() {
+  const n = parseInt(varCount.value);
+  const container = document.getElementById("systemContainer");
+  const values = document.getElementById("valueInputs");
+
+  container.innerHTML = "";
+  values.innerHTML = "";
+
+  const vars = ["x","y","z","w","v"];
+
+  for (let i=0;i<n;i++){
+    let row = "<p>Eq "+(i+1)+": ";
+    for (let j=0;j<n;j++){
+      row += `<input id="a_${i}_${j}" type="number" style="width:60px"> ${vars[j]} `;
+      if(j<n-1) row += "+ ";
+    }
+    row += `= <input id="b_${i}" type="number" style="width:60px"></p>`;
+    container.innerHTML += row;
+  }
+
+  values.innerHTML = "<p>Enter values:</p>";
+  for(let i=0;i<n;i++){
+    values.innerHTML += `<input id="val_${i}" placeholder="${vars[i]}" style="width:60px"> `;
+  }
+
+  document.getElementById("extraQuestions").style.display="block";
+}
+
+// ===== MATRIX GET =====
+function getA(){
+  const n = parseInt(varCount.value);
+  let m=[];
+  for(let i=0;i<n;i++){
+    let r=[];
+    for(let j=0;j<n;j++){
+      r.push(parseFloat(document.getElementById(`a_${i}_${j}`).value)||0);
+    }
+    m.push(r);
+  }
+  return m;
+}
+
+function getAug(){
+  const n = parseInt(varCount.value);
+  let m=[];
+  for(let i=0;i<n;i++){
+    let r=[];
+    for(let j=0;j<n;j++){
+      r.push(parseFloat(document.getElementById(`a_${i}_${j}`).value)||0);
+    }
+    r.push(parseFloat(document.getElementById(`b_${i}`).value)||0);
+    m.push(r);
+  }
+  return m;
+}
+
+// ===== ✅ FIXED RANK FUNCTION =====
+function findRank(matrix) {
+  let mat = JSON.parse(JSON.stringify(matrix));
+  let rows = mat.length;
+  let cols = mat[0].length;
+  let rank = 0;
+
+  let row = 0, col = 0;
+
+  while (row < rows && col < cols) {
+
+    let pivot = row;
+    while (pivot < rows && Math.abs(mat[pivot][col]) < 1e-8) {
+      pivot++;
+    }
+
+    if (pivot === rows) {
+      col++;
+      continue;
+    }
+
+    [mat[row], mat[pivot]] = [mat[pivot], mat[row]];
+
+    let pivotVal = mat[row][col];
+    for (let j = col; j < cols; j++) {
+      mat[row][j] /= pivotVal;
+    }
+
+    for (let i = 0; i < rows; i++) {
+      if (i !== row) {
+        let factor = mat[i][col];
+        for (let j = col; j < cols; j++) {
+          mat[i][j] -= factor * mat[row][j];
+        }
+      }
+    }
+
+    row++;
+    col++;
+    rank++;
+  }
+
+  return rank;
+}
+
+// ===== CHECK RANK A =====
+function checkRankA(){
+  let user = parseInt(rankA.value);
+  let actual = findRank(getA());
+  rankA_result.innerText = (user===actual) ? "✅ Correct" : "❌ Wrong. Correct: "+actual;
+}
+
+// ===== CHECK RANK A|B =====
+function checkRankAB(){
+  let user = parseInt(rankAB.value);
+  let actual = findRank(getAug());
+  rankAB_result.innerText = (user===actual) ? "✅ Correct" : "❌ Wrong. Correct: "+actual;
+}
+
+// ===== SOLVE =====
+function solve(){
+  let m = getAug();
+  let n = m.length;
+
+  for(let i=0;i<n;i++){
+    for(let j=i+1;j<n;j++){
+      let r = m[j][i]/m[i][i];
+      for(let k=0;k<=n;k++){
+        m[j][k]-=r*m[i][k];
+      }
+    }
+  }
+
+  let x = Array(n).fill(0);
+  for(let i=n-1;i>=0;i--){
+    x[i]=m[i][n];
+    for(let j=i+1;j<n;j++){
+      x[i]-=m[i][j]*x[j];
+    }
+    x[i]/=m[i][i];
+  }
+  return x;
+}
+
+// ===== CHECK VALUES =====
+function checkValues(){
+  let sol = solve();
+  let n = sol.length;
+  let correct = true;
+
+  for(let i=0;i<n;i++){
+    let user = parseFloat(document.getElementById(`val_${i}`).value);
+    if(Math.abs(user - sol[i]) > 0.01){
+      correct = false;
+    }
+  }
+
+  values_result.innerText = correct 
+    ? "✅ Correct Values" 
+    : "❌ Wrong. Correct: " + sol.map(v=>v.toFixed(2)).join(", ");
+}
+
+// ===== HINT =====
+function showHint(){
+  hintBox.innerText = `
+Rank(A)=independent rows
+Rank(A)=Rank(A|B) → consistent
+Rank=n → unique solution
+`;
+}
+
+// ===== NAV =====
+function showSection(id){
+  document.querySelectorAll("section").forEach(s=>s.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+showSection("intro");
+
+</script>
+
+</body>
+</html>

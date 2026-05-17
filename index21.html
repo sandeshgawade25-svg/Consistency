@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Linear System Notes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+        }
+        h2 {
+            text-decoration: underline;
+        }
+        h3.underlined {
+            text-decoration: underline;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .equation {
+            margin-left: 40px;
+            font-family: "Courier New", monospace;
+        }
+        .definition {
+            margin-left: 40px;
+        }
+        ul {
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Solution of Linear System (Matrix Method)</h2>
+
+<div class="section">
+    <h3>What is a linear system of equations?</h3>
+    <p>
+        A system of linear equations is essentially a collection of two or more 
+        linear equations involving some set of variables.
+    </p>
+</div>
+
+<div class="section">
+    <h3 class="underlined">Solution of simultaneous equations by matrices</h3>
+</div>
+
+<div class="section">
+    <p>
+        Consider a system of <b>m</b> linear equations in <b>n</b> unknowns 
+        x₁, x₂, x₃, ..., xₙ:
+    </p>
+
+    <div class="equation">
+        a₁₁x₁ + a₁₂x₂ + ... + a₁ₙxₙ = b₁ <br>
+        a₂₁x₁ + a₂₂x₂ + ... + a₂ₙxₙ = b₂ <br>
+        ⋮ <br>
+        aₘ₁x₁ + aₘ₂x₂ + ... + aₘₙxₙ = bₘ
+    </div>
+
+    <p>
+        The above system can be written in compact form using matrix notation:
+    </p>
+
+    <div class="equation">
+        [A][X] = [B] <br>
+        i.e., AX = B
+    </div>
+
+    <div class="definition">
+        <p><b>Where:</b></p>
+        <p>
+            <b>A</b> = Coefficient matrix (contains coefficients a<sub>ij</sub>)<br>
+            <b>X</b> = Column matrix of variables (x₁, x₂, ..., xₙ)<br>
+            <b>B</b> = Column matrix of constants (b₁, b₂, ..., bₘ)
+        </p>
+    </div>
+</div>
+
+<div class="section">
+    <h3 class="underlined">Types of Solutions</h3>
+    <p>A system of linear equations can have different types of solutions:</p>
+
+    <ul>
+        <li><b>Consistent:</b> At least one solution exists</li>
+        <li><b>Inconsistent:</b> No solution exists</li>
+        <li><b>Unique Solution:</b> Exactly one solution exists (when det(A) ≠ 0)</li>
+        <li>
+            <b>Infinite Solutions:</b> Many solutions 
+            (when rank(A) = rank([A|B]) &lt; number of variables)
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>

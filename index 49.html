@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System of Linear Equations V-Lab</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style49.css">
+
+  <!-- MathJax -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+
+<header>
+  <div class="LogoConta">
+    <div class="container header-container">
+      <div class="logo-section">
+        <div class="pcce-logo-container">
+          <img src="https://raw.githubusercontent.com/dineshkute90/virtual_lab_LAUC/main/pccoe.png"
+               class="pcce-logo-img">
+          <div class="pcce-logo-text">
+            <div class="main">APPLIED SCIENCES & HUMANITIES</div>
+            <div class="sub">Pimpri Chinchwad College of Engineering</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h1>System of Linear Equations V-Lab</h1>
+  <p>Select a section to explore</p>
+</header>
+
+<nav>
+  <button onclick="showSection('intro')">Introduction</button>
+  <button onclick="showSection('Prior')">Prior Knowledge</button>
+  <button onclick="showSection('example')">Examples</button>
+  <button onclick="showSection('test')">Simulator</button>
+  <button onclick="showSection('score')">Check Your Score</button>
+  <button onclick="showSection('feedback')">Feedback</button>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <h2>Introduction</h2>
+  <p>A system of linear equations is a collection of equations with variables.</p>
+</section>
+
+<!-- PRIOR -->
+<section id="Prior">
+  <h2>Rank of Matrix</h2>
+  <p>Rank = number of independent rows/columns.</p>
+</section>
+
+<!-- EXAMPLES -->
+<section id="example">
+  <h2>Examples</h2>
+  <p>Example problems shown here.</p>
+</section>
+
+<!-- TEST -->
+<section id="test">
+  <h2>Test Your Knowledge</h2>
+
+  <div class="question">
+    <h3>Question 1</h3>
+    <pre>
+3x + y + z = 2
+x - 3y + 2z = 1
+7x - y + 4z = 5
+    </pre>
+
+    <input id="q1_rankA" placeholder="Rank of A">
+    <button onclick="checkAnswer(1,'rankA')">Submit</button>
+    <div id="q1_rankA_result"></div>
+
+    <input id="q1_rankAB" placeholder="Rank of A|B">
+    <button onclick="checkAnswer(1,'rankAB')">Submit</button>
+    <div id="q1_rankAB_result"></div>
+
+    <input id="q1_values" placeholder="X,Y,Z">
+    <button onclick="checkAnswer(1,'values')">Submit</button>
+    <div id="q1_values_result"></div>
+  </div>
+</section>
+
+<!-- SCORE -->
+<section id="score">
+  <h2>Score</h2>
+  <p id="scoreDisplay">Score: 0</p>
+  <canvas id="scoreChart" width="300" height="300"></canvas>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <h2>Feedback</h2>
+  <textarea id="feedbackText"></textarea>
+  <button onclick="submitFeedback()">Submit</button>
+  <div id="feedbackResult"></div>
+</section>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script49.js"></script>
+
+</body>
+</html>
